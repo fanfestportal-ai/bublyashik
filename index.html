@@ -2,23 +2,25 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#764ba2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Бубляшик">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>Бубляшик 🐀</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
 
-body {
+html, body {
+    width: 100%;
+    min-height: 100vh;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    min-height: 100vh;
     overflow-x: hidden;
-    touch-action: manipulation;
 }
 
 /* ===== СТАРТОВЫЙ ЭКРАН ===== */
@@ -30,17 +32,17 @@ body {
     z-index: 9999; color: white; text-align: center;
     padding: 20px;
 }
-#start-screen h1 { font-size: 42px; margin-bottom: 10px; text-shadow: 0 4px 20px rgba(0,0,0,0.3); }
-#start-screen .subtitle { font-size: 18px; margin-bottom: 20px; opacity: 0.95; }
+#start-screen h1 { font-size: 44px; margin-bottom: 8px; text-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+#start-screen .subtitle { font-size: 17px; margin-bottom: 18px; opacity: 0.95; }
 #start-screen .story {
-    max-width: 500px; font-size: 15px; line-height: 1.6;
-    margin-bottom: 30px; opacity: 0.95;
+    max-width: 480px; font-size: 14px; line-height: 1.6;
+    margin-bottom: 28px; opacity: 0.95;
     background: rgba(255,255,255,0.15); padding: 20px;
     border-radius: 20px; backdrop-filter: blur(10px);
     border: 1px solid rgba(255,255,255,0.2);
 }
 #start-btn {
-    padding: 18px 50px; font-size: 22px;
+    padding: 16px 45px; font-size: 20px;
     background: white; color: #764ba2;
     border: none; border-radius: 50px;
     cursor: pointer; font-weight: bold;
@@ -52,19 +54,23 @@ body {
 #top-bar {
     background: linear-gradient(90deg, #f093fb, #f5576c);
     color: white; padding: 10px 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position: sticky; top: 0; z-index: 100;
+}
+.top-inner {
     display: flex; justify-content: space-between;
-    align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    flex-wrap: wrap; gap: 8px;
+    align-items: center; flex-wrap: wrap; gap: 8px;
+    max-width: 1200px; margin: 0 auto;
 }
 #top-bar h2 { font-size: 18px; }
-.stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.stats { display: flex; gap: 6px; flex-wrap: wrap; }
 .stat {
     background: rgba(255,255,255,0.25);
     padding: 5px 10px; border-radius: 15px;
     font-size: 12px; display: flex; align-items: center; gap: 5px;
 }
 .stat-bar {
-    width: 50px; height: 6px;
+    width: 45px; height: 6px;
     background: rgba(255,255,255,0.3);
     border-radius: 5px; overflow: hidden;
 }
@@ -75,34 +81,33 @@ body {
 .stat-fill.low { background: #f5576c; }
 .stat-fill.mid { background: #fee140; }
 
-/* ===== ОСНОВНАЯ ОБЛАСТЬ ===== */
+/* ===== ОСНОВНАЯ ОБЛАСТЬ (MOBILE-FIRST) ===== */
 #main-area {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px; padding: 10px;
-    min-height: calc(100vh - 60px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-@media (min-width: 768px) {
-    #main-area {
-        grid-template-columns: 200px 1fr 220px;
-    }
-}
-
-/* Кнопки комнат — горизонтальная прокрутка на мобильных */
+/* Карта комнат — горизонтальная прокрутка на мобильных */
 #map-panel {
     background: white; border-radius: 15px;
     padding: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);
 }
 #map-panel h3 { margin-bottom: 10px; color: #764ba2; font-size: 15px; }
 .rooms-scroll {
-    display: flex; gap: 8px; overflow-x: auto;
-    padding-bottom: 5px;
+    display: flex; gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
 }
+.rooms-scroll::-webkit-scrollbar { display: none; }
 .room-btn {
     flex-shrink: 0;
-    padding: 10px 14px;
-    border: 2px solid #e9ecef; border-radius: 10px;
+    padding: 10px 16px;
+    border: 2px solid #e9ecef; border-radius: 20px;
     background: #f8f9fa; cursor: pointer;
     font-size: 13px; white-space: nowrap;
     transition: all 0.3s;
@@ -111,16 +116,6 @@ body {
 .room-btn.active {
     background: linear-gradient(135deg, #667eea, #764ba2);
     color: white; border-color: #764ba2;
-}
-
-@media (min-width: 768px) {
-    .rooms-scroll {
-        display: block; overflow: visible;
-    }
-    .room-btn {
-        display: block; width: 100%;
-        margin-bottom: 8px; text-align: left;
-    }
 }
 
 /* Сцена */
@@ -133,8 +128,8 @@ body {
 #room-bg {
     position: relative;
     display: flex; align-items: center; justify-content: center;
-    min-height: 300px;
-    background-size: cover; background-position: center;
+    min-height: 320px;
+    padding: 15px;
 }
 .room-cage { background: linear-gradient(180deg, #fff5e6 0%, #ffe0b2 100%); }
 .room-bathroom { background: linear-gradient(180deg, #e3f2fd 0%, #bbdefb 100%); }
@@ -151,9 +146,6 @@ body {
     transition: all 0.3s;
     cursor: pointer;
 }
-@media (min-width: 768px) {
-    #pet-image { width: 400px; height: 400px; }
-}
 #pet-image.drag-over {
     transform: scale(1.1);
     filter: drop-shadow(0 0 25px #f093fb);
@@ -164,14 +156,14 @@ body {
     font-size: 14px; color: #555;
     border-top: 1px solid #eee;
 }
-
 #action-buttons {
     display: flex; flex-wrap: wrap; gap: 6px;
     padding: 10px; background: rgba(255,255,255,0.95);
     border-top: 1px solid #eee;
+    justify-content: center;
 }
 .action-btn {
-    padding: 8px 12px; border: none;
+    padding: 10px 16px; border: none;
     border-radius: 20px; cursor: pointer;
     font-size: 13px; font-weight: 500;
     background: linear-gradient(135deg, #667eea, #764ba2);
@@ -201,52 +193,105 @@ body {
 }
 .inv-item {
     background: #f8f9fa; border: 2px solid #e9ecef;
-    border-radius: 10px; padding: 8px;
+    border-radius: 10px; padding: 10px;
     margin-bottom: 6px; cursor: grab;
-    display: flex; align-items: center; gap: 8px;
-    font-size: 13px;
+    display: flex; align-items: center; gap: 10px;
+    transition: all 0.2s; font-size: 14px;
 }
 .inv-item:active { cursor: grabbing; transform: scale(0.98); }
-.inv-item .icon { font-size: 24px; }
+.inv-item .icon { font-size: 26px; }
 .inv-item .name { flex: 1; }
 .inv-item .qty {
     background: #667eea; color: white;
     padding: 2px 8px; border-radius: 10px;
-    font-size: 11px; font-weight: bold;
+    font-size: 12px; font-weight: bold;
 }
 
-/* Перетаскиваемый предмет (следует за пальцем/курсором) */
+/* ===== DESKTOP LAYOUT (≥ 768px) ===== */
+@media (min-width: 768px) {
+    #main-area {
+        display: grid;
+        grid-template-columns: 220px 1fr 240px;
+        gap: 15px;
+        padding: 15px;
+        align-items: start;
+    }
+    
+    #map-panel {
+        position: sticky;
+        top: 80px;
+    }
+    .rooms-scroll {
+        display: block;
+        overflow-x: visible;
+    }
+    .room-btn {
+        display: block;
+        width: 100%;
+        margin-bottom: 8px;
+        text-align: left;
+        border-radius: 10px;
+        padding: 12px;
+    }
+    
+    #room-bg {
+        min-height: 500px;
+    }
+    #pet-image {
+        width: 450px;
+        height: 450px;
+    }
+    
+    #inventory-panel {
+        position: sticky;
+        top: 80px;
+        max-height: calc(100vh - 100px);
+        overflow-y: auto;
+    }
+}
+
+@media (min-width: 1024px) {
+    #pet-image {
+        width: 520px;
+        height: 520px;
+    }
+    #room-bg {
+        min-height: 600px;
+    }
+}
+
+/* ===== ПЕРЕТАСКИВАЕМЫЙ ПРИЗРАК ===== */
 .dragging-ghost {
     position: fixed; pointer-events: none;
-    font-size: 50px; z-index: 10000;
+    font-size: 55px; z-index: 10000;
     filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4));
     transform: translate(-50%, -50%);
 }
 
-/* Лог сообщений */
+/* ===== СООБЩЕНИЕ ===== */
 #message-log {
     position: fixed; bottom: 20px; left: 50%;
     transform: translateX(-50%);
     background: rgba(0,0,0,0.85); color: white;
-    padding: 10px 20px; border-radius: 25px;
-    font-size: 13px; z-index: 1000;
+    padding: 12px 25px; border-radius: 25px;
+    font-size: 14px; z-index: 1000;
     opacity: 0; transition: opacity 0.3s;
     pointer-events: none;
     max-width: 90%; text-align: center;
 }
 #message-log.show { opacity: 1; }
 
-/* Модальные окна */
+/* ===== МОДАЛКИ ===== */
 .modal {
     display: none; position: fixed; inset: 0;
     background: rgba(0,0,0,0.6); z-index: 5000;
     align-items: center; justify-content: center;
-    padding: 20px;
+    padding: 15px;
 }
 .modal.active { display: flex; }
 .modal-content {
     background: white; border-radius: 20px;
-    padding: 20px; max-width: 500px; width: 100%;
+    padding: 20px; max-width: 550px; width: 100%;
     max-height: 85vh; overflow-y: auto;
 }
 .modal-header {
@@ -258,8 +303,6 @@ body {
     background: none; border: none;
     font-size: 28px; cursor: pointer; color: #999;
 }
-
-/* Гардероб */
 .wardrobe-cat {
     background: #f8f9fa; border-radius: 10px;
     margin-bottom: 10px; overflow: hidden;
@@ -278,13 +321,13 @@ body {
 }
 .clothing-item {
     border: 2px solid #e9ecef; border-radius: 10px;
-    padding: 10px; text-align: center;
+    padding: 12px; text-align: center;
     cursor: pointer;
 }
+.clothing-item:active { transform: scale(0.95); }
 .clothing-item.equipped { border-color: #43e97b; background: #e8f5e9; }
-.clothing-item .icon { font-size: 30px; }
-.clothing-item .name { font-size: 11px; margin-top: 3px; }
-
+.clothing-item .icon { font-size: 32px; }
+.clothing-item .name { font-size: 12px; margin-top: 4px; }
 .equipped-display {
     background: #f8f9fa; padding: 12px;
     border-radius: 10px; margin-bottom: 15px;
@@ -296,20 +339,19 @@ body {
     border-bottom: 1px solid #e9ecef;
 }
 
-/* Частицы */
+/* ===== ЧАСТИЦЫ ===== */
 .particle {
     position: absolute; pointer-events: none;
-    font-size: 22px; z-index: 100;
+    font-size: 24px; z-index: 100;
     animation: particleFloat 1.5s ease-out forwards;
 }
 @keyframes particleFloat {
     0% { opacity: 1; transform: translateY(0) scale(1); }
-    100% { opacity: 0; transform: translateY(-100px) scale(0.3); }
+    100% { opacity: 0; transform: translateY(-120px) scale(0.3); }
 }
-
 @keyframes bounce {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+    50% { transform: translateY(-15px); }
 }
 .anim-bounce { animation: bounce 0.5s ease; }
 </style>
@@ -323,20 +365,23 @@ body {
     <div class="story">
         Бубляшик прожил со мной 2,5 года. Он был самым ласковым крысёнком — 
         любил, когда его берут на ручки и гладят, всё время спал и вылизывался 
-        кверху пузом. Здесь он будет жить вечно. Перетаскивайте предметы на него!
+        кверху пузом. Здесь он будет жить вечно.
     </div>
     <button id="start-btn" onclick="startGame()">🌟 НАЧАТЬ</button>
 </div>
 
 <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
 <div id="top-bar" style="display:none;">
-    <h2>🐀 Бубляшик</h2>
-    <div class="stats">
-        <div class="stat">❤️<div class="stat-bar"><div class="stat-fill" id="fill-health"></div></div><span id="val-health">100</span></div>
-        <div class="stat">🍖<div class="stat-bar"><div class="stat-fill" id="fill-hunger"></div></div><span id="val-hunger">80</span></div>
-        <div class="stat">😊<div class="stat-bar"><div class="stat-fill" id="fill-happy"></div></div><span id="val-happy">80</span></div>
-        <div class="stat">🧼<div class="stat-bar"><div class="stat-fill" id="fill-clean"></div></div><span id="val-clean">80</span></div>
-        <div class="stat">⚡<div class="stat-bar"><div class="stat-fill" id="fill-energy"></div></div><span id="val-energy">80</span></div>
+    <div class="top-inner">
+        <h2>🐀 Бубляшик</h2>
+        <div class="stats">
+            <div class="stat">❤️<div class="stat-bar"><div class="stat-fill" id="fill-health"></div></div><span id="val-health">100</span></div>
+            <div class="stat">🍖<div class="stat-bar"><div class="stat-fill" id="fill-hunger"></div></div><span id="val-hunger">80</span></div>
+            <div class="stat">😊<div class="stat-bar"><div class="stat-fill" id="fill-happy"></div></div><span id="val-happy">80</span></div>
+            <div class="stat">🧼<div class="stat-bar"><div class="stat-fill" id="fill-clean"></div></div><span id="val-clean">80</span></div>
+            <div class="stat">⚡<div class="stat-bar"><div class="stat-fill" id="fill-energy"></div></div><span id="val-energy">80</span></div>
+            <div class="stat">💊<span id="val-meds">3</span></div>
+        </div>
     </div>
 </div>
 
@@ -349,7 +394,7 @@ body {
             <button class="room-btn" data-room="bathroom" onclick="changeRoom('bathroom')">🛁 Ванная</button>
             <button class="room-btn" data-room="kitchen" onclick="changeRoom('kitchen')">🍽️ Кухня</button>
             <button class="room-btn" data-room="living" onclick="changeRoom('living')">🛋️ Гостиная</button>
-            <button class="room-btn" data-room="wardrobe" onclick="openWardrobe()">👗 Гардероб</button>
+            <button class="room-btn" onclick="openWardrobe()">👗 Гардероб</button>
             <button class="room-btn" data-room="med" onclick="changeRoom('med')">🏥 Аптечка</button>
         </div>
     </div>
@@ -357,8 +402,7 @@ body {
     <div id="scene">
         <div id="room-bg" class="room-cage">
             <div id="pet-container">
-                <img id="pet-image" src="images/1797099894311.png" alt="Бубляшик"
-                     onclick="petClick()">
+                <img id="pet-image" src="images/1797099894311.png" alt="Бубляшик" onclick="petClick()">
             </div>
         </div>
         <div id="pet-status">Бубляшик сидит и смотрит на вас 🥰</div>
@@ -374,11 +418,11 @@ body {
 
 <div id="message-log"></div>
 
-<!-- Модальное окно гардероба -->
+<!-- ГАРДЕРОБ -->
 <div class="modal" id="wardrobe-modal">
     <div class="modal-content">
         <div class="modal-header">
-            <h2>👗 Гардероб Бубляшика</h2>
+            <h2>👗 Гардероб</h2>
             <button class="close-btn" onclick="closeWardrobe()">✕</button>
         </div>
         <div class="equipped-display">
@@ -393,10 +437,9 @@ body {
 </div>
 
 <script>
-// ===== СОСТОЯНИЕ ИГРЫ =====
 const state = {
     health: 100, hunger: 80, happiness: 80, cleanliness: 80, energy: 80,
-    room: 'cage', image: 'sit',
+    meds: 3, room: 'cage',
     equipped: { head: null, body: null, hands: null, acc: null },
     isSleeping: false
 };
@@ -418,11 +461,11 @@ const statuses = {
     sleep: 'Бубляшик сладко спит в гамаке 💤',
     sit: 'Бубляшик сидит и смотрит на вас 👀',
     hands: 'Бубляшик уютно сидит на ручках 🤍',
-    belly: 'Бубляшик лежит пузом кверху и умывается 🐾',
+    belly: 'Бубляшик лежит пузом кверху 🐾',
     eat: 'Бубляшик кушает из миски 🍽️',
     stretch: 'Бубляшик сладко потягивается 🌟',
     happy: 'Бубляшик очень доволен! ✨',
-    pet: 'Бубляшик тянется к руке за поглаживанием 🥰'
+    pet: 'Бубляшик тянется к руке 🥰'
 };
 
 const inventory = [
@@ -438,7 +481,8 @@ const inventory = [
     { id: 'toothbrush', icon: '🪥', name: 'Щётка', qty: 5, action: 'brush', cleanliness: 15 },
     { id: 'ball', icon: '🎾', name: 'Мячик', qty: 1, action: 'play', happiness: 20, energy: -15 },
     { id: 'toy', icon: '🧸', name: 'Игрушка', qty: 1, action: 'play', happiness: 25, energy: -10 },
-    { id: 'book', icon: '📖', name: 'Книжка', qty: 1, action: 'read', happiness: 15, energy: 5 }
+    { id: 'book', icon: '📖', name: 'Книжка', qty: 1, action: 'read', happiness: 15, energy: 5 },
+    { id: 'medicine', icon: '💊', name: 'Аптечка', qty: 3, action: 'heal', health: 50 }
 ];
 
 const wardrobe = {
@@ -454,9 +498,7 @@ const wardrobe = {
         { id: 'cape', icon: '🦸', name: 'Плащ' },
         { id: 'sweater', icon: '🧥', name: 'Свитер' }
     ],
-    hands: [
-        { id: 'gloves', icon: '🧤', name: 'Перчатки' }
-    ],
+    hands: [{ id: 'gloves', icon: '🧤', name: 'Перчатки' }],
     acc: [
         { id: 'glasses', icon: '👓', name: 'Очки' },
         { id: 'heart', icon: '💝', name: 'Сердечко' },
@@ -494,15 +536,15 @@ const roomActions = {
         { name: '🧸 Игрушка', action: 'toy' }
     ],
     med: [
+        { name: '💊 Аптечка', action: 'heal' },
         { name: '🩺 Осмотр', action: 'checkup' }
     ]
 };
 
-// ===== ЗАПУСК =====
 function startGame() {
     document.getElementById('start-screen').style.display = 'none';
-    document.getElementById('top-bar').style.display = 'flex';
-    document.getElementById('main-area').style.display = 'grid';
+    document.getElementById('top-bar').style.display = 'block';
+    document.getElementById('main-area').style.display = '';
     renderInventory();
     renderActions();
     updateStats();
@@ -510,7 +552,6 @@ function startGame() {
     showMessage('🐀 Бубляшик рад вас видеть!');
 }
 
-// ===== СТАТИСТИКА =====
 function updateStats() {
     const stats = [
         { id: 'health', val: state.health },
@@ -526,18 +567,15 @@ function updateStats() {
         val.textContent = Math.round(s.val);
         fill.className = 'stat-fill' + (s.val < 30 ? ' low' : s.val < 60 ? ' mid' : '');
     });
+    document.getElementById('val-meds').textContent = state.meds;
 }
 
-// ===== СМЕНА КОМНАТЫ =====
 function changeRoom(room) {
     state.room = room;
     document.querySelectorAll('.room-btn').forEach(b => b.classList.remove('active'));
     const btn = document.querySelector(`[data-room="${room}"]`);
     if (btn) btn.classList.add('active');
-    
-    const bg = document.getElementById('room-bg');
-    bg.className = 'room-' + room;
-    
+    document.getElementById('room-bg').className = 'room-' + room;
     renderActions();
     if (!state.isSleeping) setImage('sit');
     showMessage('📍 ' + getRoomName(room));
@@ -547,13 +585,11 @@ function getRoomName(r) {
     return { cage: 'Клетка', bathroom: 'Ванная', kitchen: 'Кухня', living: 'Гостиная', wardrobe: 'Гардероб', med: 'Аптечка' }[r];
 }
 
-// ===== ДЕЙСТВИЯ =====
 function performAction(action) {
-    if (state.isSleeping && action !== 'pet') {
+    if (state.isSleeping && action !== 'wake' && action !== 'pet') {
         showMessage('💤 Бубляшик спит...');
         return;
     }
-    
     switch(action) {
         case 'sleep':
             state.isSleeping = true;
@@ -561,33 +597,38 @@ function performAction(action) {
             setImage('sleep');
             showMessage('😴 Бубляшик засыпает в гамаке...');
             break;
+        case 'wake':
+            state.isSleeping = false;
+            setImage('stretch');
+            showMessage('🌟 Бубляшик проснулся!');
+            break;
         case 'pet':
             state.happiness = Math.min(100, state.happiness + 15);
             setImage('pet');
             spawnParticles('❤️');
-            showMessage('🤗 Бубляшик доволен и мурлычет!');
+            showMessage('🤗 Бубляшик доволен!');
             break;
         case 'play':
             if (state.energy < 15) { showMessage('😫 Бубляшик устал!'); return; }
             state.happiness = Math.min(100, state.happiness + 20);
             state.energy -= 15;
             setImage('happy');
-            showMessage('🎮 Бубляшик весело играет!');
+            showMessage('🎮 Бубляшик играет!');
             break;
         case 'bathe':
             state.cleanliness = Math.min(100, state.cleanliness + 40);
             setImage('belly');
-            showMessage('🛁 Бубляшик принимает ванну!');
+            showMessage('🛁 Бубляшик купается!');
             break;
         case 'soap':
             state.cleanliness = Math.min(100, state.cleanliness + 25);
             setImage('belly');
-            showMessage('🧼 Намылили Бубляшика!');
+            showMessage('🧼 Намылили!');
             break;
         case 'dry':
             state.cleanliness = Math.min(100, state.cleanliness + 15);
             setImage('happy');
-            showMessage('🧣 Вытерли полотенцем!');
+            showMessage('🧣 Вытерли!');
             break;
         case 'feed':
             state.hunger = Math.min(100, state.hunger + 25);
@@ -597,7 +638,7 @@ function performAction(action) {
         case 'drink':
             state.hunger = Math.min(100, state.hunger + 10);
             setImage('sit');
-            showMessage('💧 Бубляшик пьёт водичку!');
+            showMessage('💧 Пьёт водичку!');
             break;
         case 'treat':
             state.happiness = Math.min(100, state.happiness + 25);
@@ -609,38 +650,45 @@ function performAction(action) {
         case 'hands':
             state.happiness = Math.min(100, state.happiness + 30);
             setImage('hands');
-            showMessage('🤲 Бубляшик сидит на ручках!');
+            showMessage('🤲 На ручках!');
             break;
         case 'ball':
             if (state.energy < 15) { showMessage('😫 Нужен отдых!'); return; }
             state.happiness = Math.min(100, state.happiness + 20);
             state.energy -= 15;
             setImage('walk');
-            showMessage('🎾 Бубляшик гоняет мячик!');
+            showMessage('🎾 Гоняет мячик!');
             break;
         case 'toy':
             if (state.energy < 10) { showMessage('😫 Устал...'); return; }
             state.happiness = Math.min(100, state.happiness + 25);
             state.energy -= 10;
             setImage('happy');
-            showMessage('🧸 Бубляшик играет с игрушкой!');
+            showMessage('🧸 Играет!');
             break;
         case 'read':
             state.happiness = Math.min(100, state.happiness + 15);
             state.energy = Math.min(100, state.energy + 5);
             setImage('sit');
-            showMessage('📖 Читаете Бубляшику сказку...');
+            showMessage('📖 Читаете сказку...');
+            break;
+        case 'heal':
+            if (state.meds <= 0) { showMessage('❌ Аптечек нет!'); return; }
+            if (state.health >= 100) { showMessage('💊 Бубляшик здоров!'); return; }
+            state.meds--;
+            state.health = Math.min(100, state.health + 50);
+            showMessage('💊 Стало лучше!');
+            spawnParticles('💊');
             break;
         case 'checkup':
-            showMessage('🩺 Бубляшик здоров! ❤️ ' + Math.round(state.health) + '%');
+            showMessage('🩺 Здоров! ❤️ ' + Math.round(state.health) + '%');
             break;
         case 'brush':
             state.cleanliness = Math.min(100, state.cleanliness + 15);
             setImage('happy');
-            showMessage('🪥 Почистили зубки!');
+            showMessage('🪥 Зубки чистые!');
             break;
     }
-    
     animatePet();
     updateStats();
 }
@@ -648,7 +696,6 @@ function performAction(action) {
 function petClick() { performAction('pet'); }
 
 function setImage(key) {
-    state.image = key;
     document.getElementById('pet-image').src = images[key];
     document.getElementById('pet-status').textContent = statuses[key];
 }
@@ -663,11 +710,11 @@ function animatePet() {
 
 function spawnParticles(emoji) {
     const container = document.getElementById('pet-container');
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
         const p = document.createElement('div');
         p.className = 'particle';
         p.textContent = emoji;
-        p.style.left = (Math.random() * 200 + 40) + 'px';
+        p.style.left = (Math.random() * 220 + 30) + 'px';
         p.style.top = (Math.random() * 100 + 50) + 'px';
         container.appendChild(p);
         setTimeout(() => p.remove(), 1500);
@@ -679,7 +726,7 @@ function renderActions() {
     panel.innerHTML = '';
     (roomActions[state.room] || []).forEach(a => {
         const btn = document.createElement('button');
-        btn.className = 'action-btn';
+        btn.className = 'action-btn' + (a.action === 'heal' ? ' med-btn' : '');
         btn.textContent = a.name;
         btn.onclick = () => performAction(a.action);
         panel.appendChild(btn);
@@ -694,31 +741,64 @@ function renderInventory() {
         const div = document.createElement('div');
         div.className = 'inv-item';
         div.innerHTML = `<span class="icon">${item.icon}</span><span class="name">${item.name}</span><span class="qty">${item.qty}</span>`;
-        
-        // Клик — использовать предмет
         div.onclick = () => useItem(item);
         
-        // Touch-перетаскивание (для Android)
+        // Touch (mobile)
         div.addEventListener('touchstart', (e) => startTouchDrag(e, item), { passive: false });
         
-        // Mouse drag (для ПК)
+        // Mouse drag (desktop)
         div.draggable = true;
         div.ondragstart = (e) => {
             e.dataTransfer.setData('text/plain', item.id);
+            createDragGhost(item.icon, e.clientX, e.clientY);
         };
         
         list.appendChild(div);
     });
+    
+    // Подключаем drop на крысу
+    const pet = document.getElementById('pet-image');
+    pet.ondragover = (e) => { e.preventDefault(); pet.classList.add('drag-over'); };
+    pet.ondragleave = () => pet.classList.remove('drag-over');
+    pet.ondrop = (e) => {
+        e.preventDefault();
+        pet.classList.remove('drag-over');
+        const itemId = e.dataTransfer.getData('text/plain');
+        const item = inventory.find(i => i.id === itemId);
+        if (item) useItem(item);
+    };
 }
 
-// ===== TOUCH-ПЕРЕТАСКИВАНИЕ (ANDROID) =====
+let dragGhost = null;
+function createDragGhost(icon, x, y) {
+    if (dragGhost) dragGhost.remove();
+    dragGhost = document.createElement('div');
+    dragGhost.className = 'dragging-ghost';
+    dragGhost.textContent = icon;
+    dragGhost.style.left = x + 'px';
+    dragGhost.style.top = y + 'px';
+    document.body.appendChild(dragGhost);
+    document.addEventListener('dragover', updateDragGhost);
+    document.addEventListener('dragend', removeDragGhost);
+}
+function updateDragGhost(e) {
+    if (dragGhost) {
+        dragGhost.style.left = e.clientX + 'px';
+        dragGhost.style.top = e.clientY + 'px';
+    }
+}
+function removeDragGhost() {
+    if (dragGhost) { dragGhost.remove(); dragGhost = null; }
+    document.removeEventListener('dragover', updateDragGhost);
+    document.removeEventListener('dragend', removeDragGhost);
+}
+
+// Touch drag для мобильных
 let touchDragItem = null;
 let touchGhost = null;
-
 function startTouchDrag(e, item) {
     e.preventDefault();
     touchDragItem = item;
-    
     const touch = e.touches[0];
     touchGhost = document.createElement('div');
     touchGhost.className = 'dragging-ghost';
@@ -726,19 +806,15 @@ function startTouchDrag(e, item) {
     touchGhost.style.left = touch.clientX + 'px';
     touchGhost.style.top = touch.clientY + 'px';
     document.body.appendChild(touchGhost);
-    
     document.addEventListener('touchmove', moveTouchDrag, { passive: false });
     document.addEventListener('touchend', endTouchDrag);
 }
-
 function moveTouchDrag(e) {
     e.preventDefault();
     if (!touchGhost) return;
     const touch = e.touches[0];
     touchGhost.style.left = touch.clientX + 'px';
     touchGhost.style.top = touch.clientY + 'px';
-    
-    // Подсветка крысы при наведении
     const pet = document.getElementById('pet-image');
     const rect = pet.getBoundingClientRect();
     if (touch.clientX >= rect.left && touch.clientX <= rect.right &&
@@ -748,47 +824,44 @@ function moveTouchDrag(e) {
         pet.classList.remove('drag-over');
     }
 }
-
 function endTouchDrag(e) {
     document.removeEventListener('touchmove', moveTouchDrag);
     document.removeEventListener('touchend', endTouchDrag);
-    
-    if (touchGhost) {
-        touchGhost.remove();
-        touchGhost = null;
-    }
+    if (touchGhost) { touchGhost.remove(); touchGhost = null; }
     document.getElementById('pet-image').classList.remove('drag-over');
-    
     if (touchDragItem) {
         useItem(touchDragItem);
         touchDragItem = null;
     }
 }
 
-// ===== ИСПОЛЬЗОВАНИЕ ПРЕДМЕТА =====
 function useItem(item) {
     if (item.qty <= 0) return;
-    
+    if (item.action === 'heal' && state.health >= 100) {
+        showMessage('💊 Бубляшик здоров!');
+        return;
+    }
     item.qty--;
     if (item.hunger) state.hunger = Math.min(100, state.hunger + item.hunger);
     if (item.happiness) state.happiness = Math.min(100, state.happiness + item.happiness);
     if (item.cleanliness) state.cleanliness = Math.min(100, state.cleanliness + item.cleanliness);
     if (item.energy) state.energy = Math.max(0, Math.min(100, state.energy + item.energy));
+    if (item.health) state.health = Math.min(100, state.health + item.health);
     
     if (item.action === 'feed' || item.action === 'treat') setImage('eat');
     else if (item.action === 'wash' || item.action === 'brush') setImage('belly');
     else if (item.action === 'play') setImage('happy');
     else if (item.action === 'drink') setImage('sit');
     else if (item.action === 'dry') setImage('happy');
+    else if (item.action === 'heal') spawnParticles('💊');
     
     spawnParticles('✨');
     animatePet();
     renderInventory();
     updateStats();
-    showMessage(`✨ Использовали: ${item.name}`);
+    showMessage(`✨ ${item.name}`);
 }
 
-// ===== ГАРДЕРОБ =====
 function openWardrobe() {
     document.getElementById('wardrobe-modal').classList.add('active');
     renderWardrobe();
@@ -805,20 +878,15 @@ function renderWardrobe() {
     
     const container = document.getElementById('wardrobe-categories');
     container.innerHTML = '';
-    
     Object.keys(wardrobe).forEach(cat => {
         const catDiv = document.createElement('div');
         catDiv.className = 'wardrobe-cat';
-        
         const header = document.createElement('div');
         header.className = 'wardrobe-cat-header';
         header.innerHTML = `<span>${wardrobeNames[cat]}</span><span>▼</span>`;
-        
         const body = document.createElement('div');
         body.className = 'wardrobe-cat-body';
-        
         header.onclick = () => body.classList.toggle('open');
-        
         wardrobe[cat].forEach(item => {
             const div = document.createElement('div');
             div.className = 'clothing-item' + (state.equipped[cat] === item.id ? ' equipped' : '');
@@ -826,7 +894,6 @@ function renderWardrobe() {
             div.onclick = () => toggleEquip(cat, item);
             body.appendChild(div);
         });
-        
         catDiv.appendChild(header);
         catDiv.appendChild(body);
         container.appendChild(catDiv);
@@ -847,7 +914,6 @@ function toggleEquip(cat, item) {
     updateStats();
 }
 
-// ===== СООБЩЕНИЯ =====
 let msgTimeout;
 function showMessage(text) {
     const log = document.getElementById('message-log');
@@ -857,7 +923,6 @@ function showMessage(text) {
     msgTimeout = setTimeout(() => log.classList.remove('show'), 2500);
 }
 
-// ===== ИГРОВОЙ ЦИКЛ =====
 function startGameLoop() {
     setInterval(() => {
         if (!state.isSleeping) {
@@ -871,19 +936,17 @@ function startGameLoop() {
             state.happiness = Math.min(100, state.happiness + 0.5);
             state.health = Math.min(100, state.health + 0.5);
         }
-        
-        if (state.hunger < 20) showMessage('🍖 Бубляшик голоден!');
-        else if (state.energy < 20) showMessage('😴 Бубляшик хочет спать!');
-        else if (state.happiness < 20) showMessage('❤️ Бубляшик грустит...');
-        
+        if (state.hunger < 20) showMessage('🍖 Голоден!');
+        else if (state.energy < 20) showMessage('😴 Хочет спать!');
+        else if (state.happiness < 20) showMessage('❤️ Грустит...');
         updateStats();
     }, 3000);
 }
 
-// ===== РЕГИСТРАЦИЯ SERVICE WORKER (для PWA) =====
+// PWA
 if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./service-worker.js').catch(err => {
-        console.log('SW не зарегистрирован:', err);
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
     });
 }
 </script>
