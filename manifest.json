@@ -1,23 +1,15 @@
 {
-  "name": "Бубляшик — Тамагочи в память о любимце",
+  "name": "Бубляшик — Тамагочи",
   "short_name": "Бубляшик",
-  "description": "Виртуальный питомец в память о любимой крысе Бубляшике",
+  "description": "Виртуальный питомец в память о любимой крысе",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#667eea",
   "theme_color": "#764ba2",
   "icons": [
-    {
-      "src": "./icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
